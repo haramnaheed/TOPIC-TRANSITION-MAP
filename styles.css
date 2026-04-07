@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-color-1: #0f172a; /* Slate 900 */
+    --bg-color-2: #1e1b4b; /* Indigo 950 */
+    --surface-color: rgba(30, 41, 59, 0.65); /* Slate 800 with opacity */
+    --surface-color-light: rgba(51, 65, 85, 0.8);
+    --primary-color: #6366f1; /* Indigo 500 */
+    --primary-hover: #4f46e5; /* Indigo 600 */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-color: #ec4899; /* Pink 500 */
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* Create a modern, engaging background gradient */
+    background: radial-gradient(circle at top right, var(--bg-color-2), var(--bg-color-1) 70%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #818cf8, var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+    text-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+header p {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+@media (min-width: 992px) {
+    main {
+        flex-direction: row;
+        align-items: stretch;
+    }
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+    background: var(--surface-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: var(--glass-shadow);
+}
+
+.input-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+}
+
+.input-section label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+textarea {
+    width: 100%;
+    flex: 1;
+    min-height: 250px;
+    background-color: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    resize: none;
+    transition: all 0.3s ease;
+    margin-bottom: 2rem;
+}
+
+textarea::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: rgba(15, 23, 42, 0.6);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.btn-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: auto;
+}
+
+button {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.15rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#analyze-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: white;
+    box-shadow: 0 8px 16px -4px rgba(99, 102, 241, 0.4);
+}
+
+#analyze-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 20px -4px rgba(99, 102, 241, 0.6);
+}
+
+#analyze-btn:active {
+    transform: translateY(-1px);
+}
+
+#clear-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    flex: 0.35;
+}
+
+#clear-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.results-section {
+    flex: 1.6;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    min-height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+.results-header {
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.results-header h2 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+#graph-container {
+    flex: 1;
+    width: 100%;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.3);
+    border: 1px dashed rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* When active */
+#graph-container.active {
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    box-shadow: inset 0 0 40px rgba(99, 102, 241, 0.05);
+}
+
+#placeholder-text {
+    color: rgba(148, 163, 184, 0.6);
+    font-weight: 400;
+    font-size: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+#placeholder-text svg {
+    width: 48px;
+    height: 48px;
+    opacity: 0.5;
+}
+
+/* D3.js SVG Styles */
+.d3-svg {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    cursor: grab;
+}
+
+.d3-svg:active {
+    cursor: grabbing;
+}
+
+.link {
+    stroke: var(--text-secondary);
+    stroke-opacity: 0.6;
+    fill: none;
+    transition: stroke-width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.link:hover, .link.active {
+    stroke: var(--accent-color);
+    stroke-width: 3px !important;
+    stroke-opacity: 1;
+}
+
+.node {
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node circle {
+    stroke: var(--bg-color-1);
+    stroke-width: 2px;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+    transition: filter 0.3s ease, r 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.node:hover circle {
+    filter: drop-shadow(0 0 15px var(--accent-color));
+    stroke: var(--accent-color);
+    stroke-width: 3px;
+}
+
+.node:active circle {
+    transform: scale(0.95);
+}
+
+.node-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    fill: var(--text-primary);
+    pointer-events: none;
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8), 0px 0px 8px rgba(0,0,0,0.5);
+}
+
+/* Dim non-hovered nodes when focusing on one */
+.d3-svg.is-hovering .node:not(.hovered) {
+    opacity: 0.35;
+}
+.d3-svg.is-hovering .link:not(.hovered-link) {
+    opacity: 0.2;
+}
+
+/* Custom scrollbar for textarea */
+textarea::-webkit-scrollbar {
+    width: 8px;
+}
+
+textarea::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
